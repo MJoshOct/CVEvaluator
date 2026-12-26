@@ -2,7 +2,7 @@
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": "https://cv-evaluator-6ege.vercel.app"
+      "destination": "https://cv-evaluator-6ege.vercel.app/api/:path*"
     },
     {
       "source": "/(.*)",
