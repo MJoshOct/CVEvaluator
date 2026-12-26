@@ -77,10 +77,7 @@ docker compose up --build
 ```
 
 ### 4. Access the Application
-- Web UI: http://localhost:3000
-- Backend API & Health: http://localhost:8000/health
-- Django Admin: http://localhost:3000/admin/
-
+- Web UI: https://cv-evaluator-ten.vercel.app/
 ---
 
 ## Developer Onboarding & API Docs
