@@ -58,27 +58,10 @@ The system includes an Administrator Management Console with enterprise security
 
 ---
 
-## Quickstart (Running with Docker)
-
-### 1. Prerequisites
-Install Docker Desktop and ensure Docker engine is running.
-
-### 2. Configure Environment
-```bash
-cd cv-evaluator
-# Copy example environment file
-cp .env.example .env
-```
-*(Optionally add an initial AI key or configure Google OAuth credentials in `.env`, or configure them later directly via the Admin Dashboard).*
-
-### 3. Start the Application
-```bash
-docker compose up --build
-```
-
-### 4. Access the Application
+### Access the Application
 - Web UI: https://cv-evaluator-ten.vercel.app/
+
 ---
 
-## Developer Onboarding & API Docs
-For full setup instructions, local development commands, and complete API endpoint documentation, refer to the [Developer Onboarding Guide](cv-evaluator/ONBOARDING.md).
+## Developer & API Docs
+For full setup instructions, local development commands, and complete API endpoint documentation, refer to the [Developer Guide](cv-evaluator/ONBOARDING.md).
