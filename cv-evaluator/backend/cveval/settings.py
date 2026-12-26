@@ -87,6 +87,8 @@ db_password = urllib.parse.unquote(parsed_db.password or 'cveval_pass')
 raw_host = parsed_db.hostname
 db_host = 'db' if (not raw_host or raw_host == 'cv_evaluator_db') else raw_host
 db_port = parsed_db.port or 5432
+db_query = urllib.parse.parse_qs(parsed_db.query)
+db_options = {'sslmode': db_query['sslmode'][0]} if db_query.get('sslmode') else {}
 
 DATABASES = {
     'default': {
@@ -96,6 +98,7 @@ DATABASES = {
         'PASSWORD': db_password,
         'HOST': db_host,
         'PORT': db_port,
+        **({'OPTIONS': db_options} if db_options else {}),
     }
 }
 

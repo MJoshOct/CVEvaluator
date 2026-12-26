@@ -316,10 +316,35 @@ a:hover {
 }
 
 .brand-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   font-size: 1.18rem;
   font-weight: 700;
   letter-spacing: -0.025em;
   color: var(--text-main);
+}
+
+.demo-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1.3;
+  color: #b45309;
+  background: #fef3c7;
+  border: 1px solid #fcd34d;
+  vertical-align: middle;
+}
+
+.demo-badge--dark {
+  color: #fde68a;
+  background: rgba(245, 158, 11, 0.16);
+  border-color: rgba(251, 191, 36, 0.35);
 }
 
 .brand-subtitle {

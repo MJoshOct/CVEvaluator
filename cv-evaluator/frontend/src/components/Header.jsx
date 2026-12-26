@@ -38,7 +38,7 @@ export default function Header() {
       <div className="brand">
         <div className="brand-icon">CV</div>
         <div>
-          <h1 className="brand-title">CV Evaluator</h1>
+          <h1 className="brand-title">CV Evaluator <span className="demo-badge">DEMO</span></h1>
           <p className="brand-subtitle">AI-powered resume analysis &amp; evaluation</p>
         </div>
       </div>

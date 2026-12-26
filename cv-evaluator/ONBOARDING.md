@@ -35,7 +35,8 @@ Bullet Generator            Interview Prep
 | **Frontend** | React 18, Vite, Nginx (Alpine) |
 | **Backend** | Python 3.11, **Django 4.2**, **Django REST Framework** |
 | **Database** | PostgreSQL 16 |
-| **Container** | Docker (Compose for dev, Swarm for prod) |
+| **Container** | Docker (Compose for dev, Swarm for local prod) |
+| **Cloud Hosting** | Vercel Free Tier (moved from Railway) + external Postgres (Neon/Supabase) |
 | **AI Providers** | Groq (free), Google Gemini, OpenAI |
 | **Server** | Gunicorn (WSGI) |
 
@@ -155,6 +156,7 @@ cv-evaluator/
 │   ├── manage.py
 │   ├── entrypoint.sh               ← runs migrations then starts gunicorn
 │   ├── Dockerfile
+│   ├── vercel.json                 ← Vercel Python serverless config (backend)
 │   └── requirements.txt
 │
 ├── frontend/
@@ -177,10 +179,13 @@ cv-evaluator/
 │   │   ├── App.jsx                 ← mode-based routing (4 modes)
 │   │   └── index.css
 │   ├── nginx.conf
+│   ├── vercel.json                 ← Vercel static + /api rewrite config (frontend)
 │   └── Dockerfile
 │
 ├── docker-compose.yml              ← local dev
 ├── docker-stack.yml                ← Docker Swarm (production)
+├── railway.json                    ← legacy Railway config (deployment moved to Vercel)
+├── DEPLOY.md                       ← legacy Railway deploy guide (deployment moved to Vercel)
 ├── .env.example                    ← copy to .env
 └── ONBOARDING.md                   ← this file
 ```
@@ -322,6 +327,16 @@ export AI_API_KEY="gsk_your_key_here"
 # 6. Deploy
 ./deploy-swarm.sh
 ```
+
+---
+
+## Cloud Deployment (Moved from Railway to Vercel)
+
+> **Migration Note:** Cloud deployment was **moved from Railway to Vercel (Free Tier)**. Legacy Railway files (`railway.json`, `railway-build.sh`, `railway.env.example`, and `DEPLOY.md`) remain in the repo for reference, and `frontend/vercel.json` originally pointed `/api/*` to a Railway URL before the backend was moved to Vercel as well.
+
+1. **PostgreSQL (External):** Provision a free managed Postgres instance (e.g., **Neon** or **Supabase**) since Vercel does not run database containers, then run `python manage.py migrate` once locally against that `DATABASE_URL` (including `?sslmode=require`).
+2. **Backend (`cv-evaluator/backend`):** Deploy to Vercel using `backend/vercel.json` (`cveval/wsgi.py`) and set `DATABASE_URL`, `SECRET_KEY`, `DEBUG=False`, `ALLOWED_HOSTS`, `CSRF_TRUSTED_ORIGINS`, `AI_PROVIDER`, `AI_MODEL`, and `AI_API_KEY`.
+3. **Frontend (`cv-evaluator/frontend`):** Update `frontend/vercel.json` so `/api/:path*` rewrites to your Vercel backend URL (`https://<your-backend>.vercel.app/api/:path*`), then deploy `cv-evaluator/frontend` to Vercel.
 
 ---
 

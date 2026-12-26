@@ -1,4 +1,6 @@
-# Deploying to Railway
+# Deploying to Railway (Legacy — Moved to Vercel)
+
+> **Notice:** Project cloud deployment has been **moved from Railway to Vercel (Free Tier)** with an external managed PostgreSQL database (Neon/Supabase). See [README.md](../README.md) and [ONBOARDING.md](./ONBOARDING.md) for the current Vercel deployment setup. The Railway instructions below are kept for historical reference.
 
 ## Overview
 

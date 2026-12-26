@@ -127,7 +127,9 @@ export default function AuthGate({ children }) {
           <div className="auth-brand-header">
             <div className="auth-brand-badge">CV</div>
             <div>
-              <h1 className="auth-brand-title">Welcome to CV Evaluator</h1>
+              <h1 className="auth-brand-title" style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
+                Welcome to CV Evaluator <span className="demo-badge">DEMO</span>
+              </h1>
               <p className="auth-brand-subtitle">Set up your profile handle to continue</p>
             </div>
           </div>
@@ -330,6 +332,7 @@ export default function AuthGate({ children }) {
         <div className="auth-welcome-top">
           <div className="auth-brand-badge">CV</div>
           <span>CV EVALUATOR</span>
+          <span className="demo-badge">DEMO</span>
         </div>
         <div className="auth-welcome-copy">
           <span className="auth-welcome-kicker">YOUR NEXT MOVE STARTS HERE</span>
@@ -344,7 +347,9 @@ export default function AuthGate({ children }) {
         <div className="auth-brand-header">
           <div className="auth-brand-badge">CV</div>
           <div>
-            <h1 className="auth-brand-title">CV Evaluator</h1>
+            <h1 className="auth-brand-title" style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
+              CV Evaluator <span className="demo-badge">DEMO</span>
+            </h1>
             <p className="auth-brand-subtitle">
               Secure Resume Verification &amp; Career Intelligence
             </p>

@@ -193,7 +193,12 @@ function AppContent() {
       <aside className="workspace-sidebar" aria-label="Main navigation">
         <div className="workspace-brand">
           <span className="workspace-brand-mark"><IconSparkles width={19} height={19} /></span>
-          <span><strong>CareerCanvas</strong><small>YOUR CAREER WORKSPACE</small></span>
+          <span>
+            <strong style={{ display: 'inline-flex', alignItems: 'center', gap: 7 }}>
+              CareerCanvas <span className="demo-badge demo-badge--dark">DEMO</span>
+            </strong>
+            <small>YOUR CAREER WORKSPACE</small>
+          </span>
         </div>
         <div className="workspace-nav-label">WORKSPACE</div>
         <nav className="workspace-nav">
